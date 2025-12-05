@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Momo+Trust+Display&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+.momo-trust-display-regular {
+  font-family: "Momo Trust Display", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.abril-fatface-regular {
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    
+    min-height: 100vh;
+}
+
+main {
+    max-inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    align-content: space-between;
+    gap: 50px;
+    min-block-size: 100%;
+}
+
+.hero-heading {
+    background: linear-gradient(125deg, #cec0e9 5%, #faebeb 50%, #ffb5be 100%);
+    text-align: center;
+    padding: 170px 190px;
+    height: 100%;
+}
+
+.main-heading {
+    text-align: left;
+    line-height: 5.6rem;
+    font-family: "Abril Fatface", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 5rem;
+    margin-left: 10px;
+}
+
+.search-bar {
+    margin: auto;
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 0px 20px;
+    border-radius: 50px 50px 50px 50px;
+    font-size: 1rem;
+}
+
+.search-bar div {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-fields{
+    padding: 0 0;
+    margin: 0;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 0 10px;
+    border: none;
+    /* border-right: 1px solid gray; */
+    font-size: 1rem;
+    margin: auto;
+    background-color: transparent;
+}
+
+.search-bar i {
+    width: 100%;
+    font-size: 1.2rem;
+}
+
+.search-bar-04 input{
+    background-color: transparent;
+    border: none;
+    border-right: none;
+    margin-right: 0px;
+    padding-right: 0;
+}
+
+.search-bar input:focus {
+    outline: none;
+}
+
+.search-bar button {
+    cursor: pointer;
+    padding: 10px 30px;
+    margin: 0;
+    border: none;
+    border-radius: 50px 50px 50px 50px;
+    background-color: rgb(41, 41, 41);
+    color: white;
+    font-size: 0.9rem;
+}
+
+.appointment-count {
+    margin-top: 60px;
+}
+
+.appointment-count-heading {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.appointment-count-heading strong {
+    font-family: "Abril Fatface", serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.salon-section {
+  padding: 5px 4%;
+  background-color: #fff;
+}
+
+.salon-section h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 25px;
+  font-family: "Roboto", sans-serif;
+}
+
+.salon-list {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 10px;
+}
+
+.salon-list::-webkit-scrollbar {
+  display: none;
+}
+
+.salon-card {
+  flex: 0 0 280px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.salon-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.salon-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.salon-info {
+  padding: 12px 15px;
+}
+
+.salon-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rating {
+  font-size: 0.9rem;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.rating i {
+  color: #f5c518;
+  margin-right: 4px;
+}
+
+.location {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.category {
+  display: inline-block;
+  font-size: 0.8rem;
+  background-color: #f3f3f3;
+  color: #333;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+}
+
+
+#reviews {
+  padding: 0 4% 4% 4%;
+  background: #fff;
+}
+
+#reviews h2 {
+  font-family: "Roboto", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+.review-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+.review-card {
+  background: #f9f9f9;
+  border: 0.5px solid rgb(175, 175, 175);
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 25px;
+  flex: 0 0 300px;
+  transition: all 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+}
+
+.review-stars {
+  color: #000;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.review-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.review-text {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.review-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-user img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-user-name {
+  font-weight: bold;
+  color: #222;
+}
+
+.review-user-location {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+#stats-section {
+  background: #fff;
+  text-align: center;
+  padding: 0px 4% 80px 4%;
+  font-family: "Roboto", sans-serif;
+}
+
+.stats-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.stats-subtitle {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 60px;
+}
+
+.stats-highlight {
+  font-size: 5rem;
+  font-weight: 800;
+  color: #0949d3; /* blue accent */
+  margin: 10px 0;
+}
+
+.stats-subtext {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 60px;
+}
+
+.stats-numbers {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+  max-width: 300px;
+}
+
+.stat-item h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 5px;
+}
+
+.stat-item p {
+  font-size: 1rem;
+  color: #555;
+}
+
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+  .stats-highlight {
+    font-size: 2.8rem;
+  }
+
+  .stats-numbers {
+    flex-direction: column;
+    gap: 30px;
+  }
+}

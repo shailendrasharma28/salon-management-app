@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalonHub - Find & Book Your Perfect Salon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #000;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #888;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-outline:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .btn-primary {
+            background-color: #fff;
+            color: #000;
+            border: 2px solid #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 8rem 5% 5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #ccc;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Search Section */
+        .search-section {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            background-color: #1a1a1a;
+            padding: 0.5rem;
+            border-radius: 50px;
+            border: 2px solid #333;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background-color: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-container input::placeholder {
+            color: #888;
+        }
+
+        .search-btn {
+            padding: 1rem 2.5rem;
+            background-color: #fff;
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background-color: #0a0a0a;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background-color: #1a1a1a;
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 5%;
+            text-align: center;
+            background-color: #000;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 3rem 5%;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+
+            .search-btn {
+                border-radius: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">SalonHub</a>
+            <ul class="nav-links">
+                <li><a href="http://localhost:5000/home">Home</a></li>
+                <li><a href="http://localhost:5000/search/best-match">Find Salons</a></li>
+                <li><a href="http://localhost:5000/about">About</a></li>
+                <li><a href="http://localhost:5000/contact-us">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a id="nav-login-btn" href="login.html" class="btn btn-outline">Login</a>
+                <a id="nav-profile-btn" href="/dashboard" class="btn btn-outline" style="display:none;">Dashboard</a>
+                <a id="nav-signup-btn" href="#" class="btn btn-primary" onclick="registerSalon()">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Find Your Perfect Salon</h1>
+        <p>Discover and book appointments with the best salons in your area. Easy, fast, and convenient.</p>
+        
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" id="locationInput" placeholder="Enter your location...">
+                <button class="search-btn" onclick="searchSalons()">Search Salons</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Choose SalonHub?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Easy Search</h3>
+                <p>Find salons near you with our powerful search feature. Filter by services, ratings, and availability.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Quick Booking</h3>
+                <p>Book appointments instantly with real-time availability. No more phone calls or waiting.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Verified Reviews</h3>
+                <p>Read genuine reviews from real customers to make informed decisions about your salon choice.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Own a Salon?</h2>
+        <p>Join SalonHub and connect with thousands of customers looking for your services.</p>
+        <a class="btn btn-primary" onclick="registerSalon()">Register Your Salon</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SalonHub</h3>
+                <p style="color: #aaa;">Your trusted platform for discovering and booking salon appointments.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Find Salons</a></li>
+                    <li><a href="#">For Salon Owners</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="#">support@salonhub.com</a></li>
+                    <li><a href="#">+1 (555) 123-4567</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 SalonHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const API_CONFIG = {
+            BASE_URL: `http://localhost:5000/api`,
+            END_POINTS: {
+                SALON_DETAILS: `/salon/get`
+            }
+        }
+
+        function goToLogin() {
+            window.location.href = "/login"
+        };
+
+        async function registerSalon() {
+            const user_details = localStorage.getItem("userData");
+            const response= await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.END_POINTS.SALON_DETAILS}`, {
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem('jwt')}`
+                }
+            });
+            const salon_detail = response.json();
+            console.log(salon_detail);
+            
+            if(salon_detail.success && user_details.account_type === "business") {
+                window.location.href = "/admin/dashboard"
+            };
+            window.location.href = "/admin/salon/register"
+        };
+
+        function searchSalons() {
+            const location = document.getElementById('locationInput').value;
+            if (location.trim() === '') {
+                alert('Please enter a location');
+                return;
+            }
+            // This would redirect to search page with location parameter
+            // alert(`Searching salons in: ${location}`);
+            window.location.href = `/search/best-match?location=${location}`;
+        }
+
+        // Allow enter key to trigger search
+        document.getElementById('locationInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchSalons();
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        window.addEventListener('DOMContentLoaded', (e) => {
+            e.preventDefault();
+            if(localStorage.getItem("jwt")){
+                document.getElementById('nav-login-btn').style.display = 'none';
+                document.getElementById('nav-profile-btn').style.display = 'block';
+                document.getElementById('nav-signup-btn').style.display = 'none';
+            }
+        })
+    </script>
+</body>
+</html>

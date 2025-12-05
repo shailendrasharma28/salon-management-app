@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Dashboard - SalonHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #000;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #fff;
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            background-color: #0a0a0a;
+            border-right: 1px solid #333;
+            padding: 2rem 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: #1a1a1a;
+            color: #fff;
+            border-left: 3px solid #fff;
+        }
+
+        .menu-icon {
+            font-size: 1.3rem;
+        }
+
+        .main-content {
+            padding: 2rem 5%;
+            max-width: 1400px;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #888;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-title {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            font-size: 0.85rem;
+            color: #0f5;
+        }
+
+        .stat-change.negative {
+            color: #f50;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Recent Bookings */
+        .section-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .view-all {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .view-all:hover {
+            color: #888;
+        }
+
+        .booking-item {
+            background-color: #0a0a0a;
+            border-radius: 5px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .booking-info h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .booking-details {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .booking-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: #3a3a0a;
+            color: #ff5;
+        }
+
+        .status-confirmed {
+            background-color: #0a3a0a;
+            color: #0f5;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .action-btn:hover {
+            border-color: #fff;
+            background-color: #1a1a1a;
+        }
+
+        .action-icon {
+            font-size: 1.5rem;
+        }
+
+        .action-text h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .action-text p {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* Chart Placeholder */
+        .chart-container {
+            background-color: #0a0a0a;
+            border-radius: 5px;
+            padding: 2rem;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">SalonHub</a>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">ES</div>
+                <span id="salonName">Elite Hair Studio</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard" class="active">
+                    <span class="menu-icon">📊</span>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="/admin/salon/bookings-appointments">
+                    <span class="menu-icon">📅</span>
+                    <span>Bookings</span>
+                </a></li>
+                <li><a href="/admin/salon/services/manage">
+                    <span class="menu-icon">✂️</span>
+                    <span>Services</span>
+                </a></li>
+                <li><a href="/admin/salon/staff/manage">
+                    <span class="menu-icon">👥</span>
+                    <span>Staff</span>
+                </a></li>
+                <li><a href="/admin/salon/working-hours/manage">
+                    <span class="menu-icon">🕐</span>
+                    <span>Working Hours</span>
+                </a></li>
+                <li><a href="/admin/salon/profile">
+                    <span class="menu-icon">🏢</span>
+                    <span>Salon Profile</span>
+                </a></li>
+                <li><a href="#" onclick="logout()">
+                    <span class="menu-icon">🚪</span>
+                    <span>Logout</span>
+                </a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back! Here's what's happening with your salon today.</p>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Recent Bookings -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Recent Bookings</h2>
+                        <a href="/admin/salon/bookings-appointments" class="view-all">View All →</a>
+                    </div>
+                    <div id="recentBookings">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <a href="/admin/salon/bookings-appointments" class="action-btn">
+                            <div class="action-icon">📅</div>
+                            <div class="action-text">
+                                <h4>View Bookings</h4>
+                                <p>Manage appointments</p>
+                            </div>
+                        </a>
+                        <a href="/admin/salon/services/manage" class="action-btn">
+                            <div class="action-icon">✂️</div>
+                            <div class="action-text">
+                                <h4>Manage Services</h4>
+                                <p>Add or edit services</p>
+                            </div>
+                        </a>
+                        <a href="/admin/salon/staff/manage" class="action-btn">
+                            <div class="action-icon">👥</div>
+                            <div class="action-text">
+                                <h4>Staff Management</h4>
+                                <p>Add or manage staff</p>
+                            </div>
+                        </a>
+                        <a href="/admin/salon/working-hours/manage" class="action-btn">
+                            <div class="action-icon">🕐</div>
+                            <div class="action-text">
+                                <h4>Working Hours</h4>
+                                <p>Update availability</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Chart -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Revenue Overview</h2>
+                    <a href="/admin/salon/analytics-report" class="view-all">View Analytics →</a>
+                </div>
+                <div class="chart-container">
+                    📈 Revenue chart visualization goes here
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+
+        const API_CONFIG = {
+            BASE_URL: 'http://localhost:5000/api',
+            ENDPOINTS: {
+                SALON_DASHBOARD: '/salon/dashboard',
+                APPOINTMENTS: `/booking/salon`,
+                PROFILE: '/salon/get',
+                BOOKINGS: '/salon/bookings',
+                STATS: '/salon/stats'
+            }
+        };
+
+        const sampleData = {
+            stats: {},
+            recentBookings: []
+        };
+
+        function checkAuth() {
+            const token = localStorage.getItem('jwt');
+            const userData = localStorage.getItem('userData');
+
+            if (!token || !userData) {
+                window.location.href = '/login';
+                return null;
+            }
+
+            const user = JSON.parse(userData);
+            if (user.account_type !== 'business') {
+                window.location.href = '/dashboard';
+                return null;
+            }
+
+            return user;
+        }
+
+        async function fetchDashboardData() {
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.APPOINTMENTS}`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('jwt')}`
+                    }
+                });
+                const {data} = await response.json();
+                console.log(data);
+                return data;
+
+                return new Promise((resolve) => {
+                    setTimeout(() => resolve(sampleData), 500);
+                });
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+                return null;
+            }
+        }
+
+        function renderStats(stats) {
+            document.getElementById('todayBookings').textContent = stats.todayBookings;
+            document.getElementById('weekBookings').textContent = stats.weekBookings;
+            document.getElementById('totalRevenue').textContent = stats.totalRevenue;
+            document.getElementById('rating').textContent = stats.rating;
+        }
+
+        function renderBookings(bookings) {
+            const container = document.getElementById('recentBookings');
+            
+            container.innerHTML = bookings.map(booking => `
+                <div class="booking-item">
+                    <div class="booking-info">
+                        <h4>${booking.customer_name}</h4>
+                        <div class="booking-details">
+                            ${booking.service_name} • ${booking.appointment_time}
+                        </div>
+                    </div>
+                    <span class="booking-status status-${booking.status}">
+                        ${booking.status.toUpperCase()}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        async function initializeSalonInfo(user) {
+            // Initialize salon name and avatar
+            const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROFILE}`, {
+                headers: {
+                    'Authorization': `Bearer ${localStorage.getItem('jwt')}`
+                }
+            });
+            if(!response.ok && response.status === 404){
+                window.location.href = `/admin/salon/register`
+            }
+            const data = await response.json();
+            const salonName = data.data.name; 
+            
+            const initials = salonName.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+            
+            document.getElementById('salonName').textContent = salonName;
+            document.getElementById('userAvatar').textContent = initials;
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('jwt');
+                localStorage.removeItem('userData');
+                window.location.href = '/login';
+            }
+        }
+
+        async function loadDashboard() {
+            const user = checkAuth();
+            if (!user) return;
+
+            initializeSalonInfo(user);
+
+            const data = await fetchDashboardData();
+            if (data) {
+                // renderStats(data);
+                renderBookings(data);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+</html>

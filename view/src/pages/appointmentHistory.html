@@ -1,0 +1,209 @@
+
+<!-- ========================================== -->
+<!-- APPOINTMENT HISTORY PAGE (customer-history.html) -->
+<!-- ========================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment History - SalonHub</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+        nav {
+            background-color: #000;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo { font-size: 1.8rem; font-weight: bold; color: #fff; text-decoration: none; }
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            margin-top: 80px;
+        }
+        .sidebar {
+            background-color: #0a0a0a;
+            border-right: 1px solid #333;
+            padding: 2rem 0;
+            min-height: 100vh;
+        }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: #1a1a1a;
+            color: #fff;
+            border-left: 3px solid #fff;
+        }
+
+        .menu-icon{
+            font-size: 1.3rem;
+        }
+
+        .main-content {
+            padding: 2rem 5%;
+            max-width: 1400px;
+        }
+        .history-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .history-date {
+            background-color: #0a0a0a;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            min-width: 80px;
+        }
+        .date-day { font-size: 1.5rem; font-weight: 600; }
+        .date-month { color: #888; font-size: 0.85rem; }
+        .history-info h3 { margin-bottom: 0.5rem; }
+        .history-details {
+            display: flex;
+            gap: 1.5rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .btn-small {
+            padding: 0.5rem 1rem;
+            background-color: transparent;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-small:hover {
+            background-color: #fff;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">SalonHub</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="http://localhost:5000/dashboard"><span class="menu-icon">📊</span> Dashboard</a></li>
+                <li><a href="http://localhost:5000/appointment"><span class="menu-icon">📅</span> My Appointments</a></li>
+                <li><a href="http://localhost:5000/favorite"><span class="menu-icon">❤️</span> Favorites</a></li>
+                <li><a href="http://localhost:5000/appointment/history" class="active"><span class="menu-icon">📜</span> History</a></li>
+                <li><a href="http://localhost:5000/profile"><span class="menu-icon">👤</span> My Profile</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h1 style="margin-bottom: 2rem;">Appointment History</h1>
+            <div id="historyContainer">
+                <!-- History items loaded dynamically -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_CONFIG = {
+            BASE_URL: 'http://localhost:5000/api',
+            ENDPOINTS: {
+                FETCH_HISTORY: '/booking'
+            }
+        };
+        async function renderHistory() {
+            const allFavorites = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.FETCH_HISTORY}?status=completed`, {
+                headers: {
+                    "Authorization": `Bearer ${localStorage.getItem('jwt')}`,
+                    "Content-Type": "application/json"
+                },
+            });
+            const response = await allFavorites.json();
+            const sampleHistory = response.data;
+            
+            const container = document.getElementById('historyContainer');
+
+            if (sampleHistory.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:1rem 0;">
+                        <img src="https://cdn-icons-png.flaticon.com/512/5956/5956495.png" 
+                            style="width:80px; margin-bottom:1.5rem;" />
+
+                        <h2 style="font-size:1.4rem; font-weight:600; margin-bottom:0.5rem;">
+                            No completed appointments
+                        </h2>
+
+                        <p style="color:#aaa; margin-bottom:1.5rem;">
+                            Book your next salon visit now!
+                        </p>
+
+                        <a href="/search/best-match" 
+                        style="padding:0.8rem 1.8rem; border-radius:6px; background:#fff; color:#000; text-decoration:none; font-weight:500;">
+                            Find Salons
+                        </a>
+                    </div>
+                `;
+                return; // stop further execution
+            }
+            container.innerHTML = sampleHistory.map(item => {
+                const date = new Date(item.appointment_date);
+                return `
+                    <div class="history-card">
+                        <div class="history-date">
+                            <div class="date-day">${date.getDate()}</div>
+                            <div class="date-month">${date.toLocaleDateString('en-US', { month: 'short' })}</div>
+                        </div>
+                        <div class="history-info">
+                            <h3>${item.salon_name}</h3>
+                            <div class="history-details">
+                                <span>💇 ${item.service_name}</span>
+                                <span>💰 ₹${item.pricing}</span>
+                            </div>
+                        </div>
+                        <button class="btn-small" onclick="bookAgain(${item.id}, ${item.salon_id})">Book Again</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function bookAgain(id, salonId) {
+            window.location.href = `/booking/appointment?salon=${salonId}&repeat=${id}`;
+        }
+
+        window.addEventListener('DOMContentLoaded', renderHistory);
+    </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Momo+Trust+Display&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+.momo-trust-display-regular {
+  font-family: "Momo Trust Display", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.abril-fatface-regular {
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    width: 100%;
+    height: 100vh;
+}
+
+main{
+    width: 100%;
+    max-height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f5f5f5;
+}
+
+#main-left, #main-right{
+    width: 50%;
+    height: 100vh;
+    padding: 2rem 5rem;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    overflow-x: hidden;
+    scrollbar-width: none;
+}
+
+#main-left i:first-child {
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+#main-right{
+    padding: 0;
+}
+
+#main-right div{
+    background-image: url('https://bombaysalonandspa.us/wp-content/uploads/2025/04/Beauty.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    max-height: 100vh;
+    margin: 0;
+}
+
+.login, .signup {
+    display: flex;
+    max-height: 100vh;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+h1.form-heading {
+    font-family: "Abril Fatface", serif;
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 2rem;
+    text-align: center;
+    border-bottom: 2px solid #333;
+    padding-bottom: 0.7rem;
+    margin: 4rem 0 1rem 0;
+    color: #333;
+}
+
+#login-form, #signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+form input {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 50px;
+}
+
+.password {
+    border: none;
+    box-shadow: none;
+    outline: none;
+    flex: 1;
+}
+
+#password-div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem 0 0 ;
+    border: 1px solid #ccc;
+    border-radius: 50px;
+}
+
+form input:focus-within {
+    outline: none;
+    border: 1px solid #666;
+}
+
+.password:focus {
+    outline: none;
+    border: none;
+}
+
+form div:focus-within {
+    border: 1px solid #666;
+}
+
+form span.redirect-to-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #555;
+    cursor: pointer;
+}
+
+form a {
+    margin: 0 0 0 5px;
+    text-decoration: none;
+    color: #000000;
+    font-size: 1rem;
+}
+
+form i {
+    cursor: pointer;
+    color: #888;
+}
+
+form button {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 50px;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: background-color 0.3s ease;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px 50px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.popup-content button {
+  margin: 20px;
+  padding: 8px 16px;
+  background: #007bff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SalonHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .signup-container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-tagline {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .signup-box {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 3rem 2.5rem;
+        }
+
+        .signup-box h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .signup-box p {
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        /* User Type Selection */
+        .user-type-section {
+            margin-bottom: 2rem;
+        }
+
+        .user-type-label {
+            display: block;
+            margin-bottom: 1rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .user-type-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .user-type-card {
+            background-color: #0a0a0a;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-type-card:hover {
+            border-color: #666;
+        }
+
+        .user-type-card.selected {
+            border-color: #fff;
+            background-color: #1a1a1a;
+        }
+
+        .user-type-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-type-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .user-type-desc {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .user-type-radio {
+            display: none;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Salon Owner Fields */
+        .salon-owner-fields {
+            display: none;
+        }
+
+        .salon-owner-fields.active {
+            display: block;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: start;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-top: 0.2rem;
+        }
+
+        .checkbox-group label {
+            color: #ccc;
+            font-size: 0.9rem;
+            cursor: pointer;
+            line-height: 1.5;
+        }
+
+        .checkbox-group label a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .checkbox-group label a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-radius: 5px;
+        }
+
+        .btn-primary {
+            background-color: #fff;
+            color: #000;
+            border: 2px solid #fff;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background-color: #333;
+        }
+
+        .divider span {
+            background-color: #1a1a1a;
+            padding: 0 1rem;
+            position: relative;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .social-signup {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-social {
+            flex: 1;
+            padding: 0.8rem;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-social:hover {
+            background-color: #fff;
+            border-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .login-link a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-home a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-home a:hover {
+            color: #fff;
+        }
+
+        .error-message {
+            background-color: #3a0a0a;
+            border: 1px solid #f50;
+            color: #f50;
+            padding: 0.8rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #0a3a0a;
+            border: 1px solid #0f5;
+            color: #0f5;
+            padding: 0.8rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background-color: #333;
+            border-radius: 2px;
+            margin-top: 0.3rem;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s;
+        }
+
+        .strength-weak { width: 33%; background-color: #f50; }
+        .strength-medium { width: 66%; background-color: #fa0; }
+        .strength-strong { width: 100%; background-color: #0f5; }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .signup-box {
+                padding: 2rem 1.5rem;
+            }
+
+            .signup-box h1 {
+                font-size: 1.5rem;
+            }
+
+            .user-type-options {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <a href="/" class="logo">SalonHub</a>
+            <div class="logo-tagline">Join our beauty community</div>
+        </div>
+
+        <!-- Signup Box -->
+        <div class="signup-box">
+            <h1>Create Account</h1>
+            <p>Sign up to start your journey</p>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <form id="signupForm">
+                <!-- User Type Selection -->
+                <div class="user-type-section">
+                    <label class="user-type-label">I am a:</label>
+                    <div class="user-type-options">
+                        <label class="user-type-card selected" for="typeCustomer">
+                            <input type="radio" name="userType" id="typeCustomer" value="personal" class="user-type-radio" checked>
+                            <div class="user-type-icon">👤</div>
+                            <div class="user-type-name">Customer</div>
+                            <div class="user-type-desc">Book salon appointments</div>
+                        </label>
+                        
+                        <label class="user-type-card" for="typeSalon">
+                            <input type="radio" name="userType" id="typeSalon" value="business" class="user-type-radio">
+                            <div class="user-type-icon">💼</div>
+                            <div class="user-type-name">Salon Owner</div>
+                            <div class="user-type-desc">Manage your salon</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Common Fields -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <span id="strengthText"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" required>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="signupBtn">Create Account</button>
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <div class="login-link">
+                Already have an account? <a href="/login">Login</a>
+            </div>
+        </div>
+
+        <div class="back-home">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // API CONFIGURATION
+        // ============================================
+        const API_CONFIG = {
+            BASE_URL: 'http://localhost:5000/api',
+            ENDPOINTS: {
+                SIGNUP: '/user/signup',
+            }
+        };
+
+        document.querySelectorAll('.user-type-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove selected class from all cards
+                document.querySelectorAll('.user-type-card').forEach(c => c.classList.remove('selected'));
+                
+                // Add selected class to clicked card
+                this.classList.add('selected');
+                
+                // Check the radio button
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                
+                // Show/hide salon owner fields
+                toggleSalonFields(radio.value);
+            });
+        });
+
+        // function toggleSalonFields(userType) {
+        //     const salonFields = document.getElementById('salonOwnerFields');
+        //     const salonInputs = salonFields.querySelectorAll('input');
+            
+        //     if (userType === 'salon_owner') {
+        //         salonFields.classList.add('active');
+        //         salonInputs.forEach(input => input.required = true);
+        //     } else {
+        //         salonFields.classList.remove('active');
+        //         salonInputs.forEach(input => input.required = false);
+        //     }
+        // }
+
+        document.getElementById('password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^a-zA-Z\d]/.test(password)) strength++;
+            
+            strengthFill.className = 'strength-fill';
+            
+            if (strength === 0 || password.length === 0) {
+                strengthText.textContent = '';
+            } else if (strength <= 2) {
+                strengthFill.classList.add('strength-weak');
+                strengthText.textContent = 'Weak password';
+                strengthText.style.color = '#f50';
+            } else if (strength === 3) {
+                strengthFill.classList.add('strength-medium');
+                strengthText.textContent = 'Medium strength';
+                strengthText.style.color = '#fa0';
+            } else {
+                strengthFill.classList.add('strength-strong');
+                strengthText.textContent = 'Strong password';
+                strengthText.style.color = '#0f5';
+            }
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Clear previous messages
+            hideMessages();
+
+            // Get form data
+            const userType = document.querySelector('input[name="userType"]:checked').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                showError('Passwords do not match');
+                return;
+            }
+
+            // Validate password strength
+            if (password.length < 8) {
+                showError('Password must be at least 8 characters long');
+                return;
+            }
+
+            // Validate terms
+            if (!terms) {
+                showError('Please accept the Terms of Service and Privacy Policy');
+                return;
+            }
+
+            // Prepare signup data
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const signupData = {
+                account_type: userType,
+                name: firstName + " " + lastName,
+                email: document.getElementById('email').value,
+                mobile: document.getElementById('phone').value,
+                password: password,
+                role: userType === "business" ? "business_owner" : "customer"
+            };
+
+            // Disable button
+            const signupBtn = document.getElementById('signupBtn');
+            signupBtn.disabled = true;
+            signupBtn.textContent = 'Creating Account...';
+
+            try {
+                // Uncomment when API is ready:
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.SIGNUP}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(signupData)
+                });
+                const result = await response.json();
+                
+                // Simulate API call
+                console.log('Signup data:', signupData);
+                await new Promise(resolve => setTimeout(resolve, 2000));
+
+                if (result.success) {
+                    // Store authentication token
+                    localStorage.setItem('jwt', result.token);
+                    localStorage.setItem('userData', JSON.stringify(result.user));
+
+                    showSuccess('Account created successfully! Redirecting...');
+
+                    // Redirect based on user type
+                    setTimeout(() => {
+                        if (result.user.account_type === 'business') {
+                            window.location.href = '/admin/salon/register';
+                        } else {
+                            window.location.href = '/admin/dashboard';
+                        }
+                    }, 1500);
+                } else {
+                    showError(result.message || 'Signup failed. Please try again.');
+                }
+
+            } catch (error) {
+                console.error('Signup error:', error);
+                showError('An error occurred. Please try again.');
+            } finally {
+                signupBtn.disabled = false;
+                signupBtn.textContent = 'Create Account';
+            }
+        });
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+            
+            setTimeout(() => {
+                errorEl.style.display = 'none';
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const successEl = document.getElementById('successMessage');
+            successEl.textContent = message;
+            successEl.style.display = 'block';
+        }
+
+        function hideMessages() {
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('jwt');
+            const userData = localStorage.getItem('userData');
+
+            if (token && userData) {
+                const user = JSON.parse(userData);
+                // Redirect to appropriate dashboard
+                if (user.account_type === 'business') {
+                    window.location.href = '/admin/dashboard';
+                } else {
+                    window.location.href = '/dashboard';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

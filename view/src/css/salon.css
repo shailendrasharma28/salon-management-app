@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Momo+Trust+Display&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+.momo-trust-display-regular {
+  font-family: "Momo Trust Display", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.abril-fatface-regular {
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+main {
+    margin-top: 100px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: 600;
+    width: 100%;
+    padding: 0 4%;
+    margin-bottom: 50px;
+}
+
+.salon-heading-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    font-weight: 300;
+}
+
+#salon-heading {
+    font-size: 3rem;
+    text-transform: capitalize;
+}
+
+#salon-head-ul {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#salon-head-ul li {
+    list-style: none;
+}
+
+#salon-head-ul i {
+    color: rgb(255, 196, 0);
+}
+
+.hero-image, .hero-image img {
+    margin-top: 10px;
+    width: 100%;
+    height: 100%;
+}
+
+hr {
+    margin-top: 30px;
+}
+
+.all-services, .team, .timings {
+    margin: auto;
+    width: 100%;
+}
+
+.service-card {
+    margin: 5px auto;
+    border: 1px solid gray;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px;
+    width: 80%;
+    margin-bottom: 20px;
+}
+
+#services-heading, .headings {
+    text-align: center;
+    margin: 10px 0 20px 0;
+}
+
+#sc-left {
+    margin-left: 20px;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#sc-right {
+    margin-right: 30px;
+}
+
+#sc-rate {
+    margin-top: 10px;
+    font-size: 1.2rem;
+}
+
+#book-slot {
+    font-size: 1rem;
+    font-weight: 600;
+    background: none;
+    padding: 10px 20px;
+    border-radius: 10rem;
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+.team-members {
+    margin: 5px auto;
+    border: 1px solid gray;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 10px;
+    width: 80%;
+    margin-bottom: 20px;
+}
+
+.member {
+    width: 100%;
+    margin: 10px auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.img {
+    margin: auto;
+    padding: 48px 50px;
+    border-radius: 20rem;
+    text-align: center;
+    border: 1px solid gray;
+    margin-bottom: 10px;
+}
+.opening-times {
+    margin: auto;
+    font-family: Arial, sans-serif;
+    width: 80%;
+    padding: 15px 200px;
+    border: 1px solid gray;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.opening-times h2 {
+    margin-bottom: 20px;
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 2px solid gray;
+}
+
+.day-row {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    align-items: center;
+    margin: 6px 0;
+    color: #000;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.open {
+    background-color: #55c454;
+}
+
+.closed-dot {
+    background-color: #7a7474;
+}
+
+.day-row .day {
+    font-size: 18px;
+}
+
+.day-row .time {
+    font-size: 18px;
+}
+
+.day-row.active .day,
+.day-row.active .time {
+    font-weight: 700;
+    /* bold for current day */
+}
+
+.day-row.closed {
+    color: #7a7474;
+}

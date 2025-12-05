@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Your Salon - SalonHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .registration-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* Progress Stepper */
+        .progress-stepper {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .progress-stepper::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #333;
+            z-index: 0;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step.active .step-circle {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .step.completed .step-circle {
+            background-color: #0a3a0a;
+            border-color: #0f5;
+            color: #0f5;
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .step.active .step-label {
+            color: #fff;
+        }
+
+        /* Form Container */
+        .form-container {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description {
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .file-upload {
+            border: 2px dashed #333;
+            border-radius: 5px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: #fff;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Form Navigation */
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-radius: 5px;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #333;
+        }
+
+        .btn-secondary:hover {
+            border-color: #fff;
+        }
+
+        .btn-primary {
+            background-color: #fff;
+            color: #000;
+            border: 2px solid #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        .error-message {
+            background-color: #3a0a0a;
+            border: 1px solid #f50;
+            color: #f50;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* Service Item */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-item {
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .add-service-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: #0a0a0a;
+            border: 2px dashed #333;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .add-service-btn:hover {
+            border-color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-stepper {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-container">
+        <div class="logo-section">
+            <a href="/" class="logo">SalonHub</a>
+            <p style="color: #888; margin-top: 0.5rem;">Register Your Salon</p>
+        </div>
+
+        <!-- Progress Stepper -->
+        <div class="progress-stepper">
+            <div class="step active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Basic Info</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Location</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Services</div>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Images</div>
+            </div>
+            <div class="step" data-step="5">
+                <div class="step-circle">5</div>
+                <div class="step-label">Review</div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <div id="errorMessage" class="error-message"></div>
+
+            <form id="registrationForm">
+                <!-- Step 1: Basic Information -->
+                <div class="form-step active" data-step="1">
+                    <h2 class="step-title">Basic Information</h2>
+                    <p class="step-description">Tell us about your salon</p>
+
+                    <div class="form-group">
+                        <label for="salonName">Salon Name *</label>
+                        <input type="text" id="salonName" name="salonName" required placeholder="Elite Hair Studio">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" name="description" required placeholder="Tell customers about your salon..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="salon@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priceRange">Price Range *</label>
+                        <select id="priceRange" name="priceRange" required>
+                            <option value="">Select price range</option>
+                            <option value="$">100-1000 (Budget-friendly)</option>
+                            <option value="$$">100-10000 (Moderate)</option>
+                            <option value="$$$">100-100000 (Premium)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: Location -->
+                <div class="form-step" data-step="2">
+                    <h2 class="step-title">Location Details</h2>
+                    <p class="step-description">Where is your salon located?</p>
+
+                    <div class="form-group">
+                        <label for="address">Street Address *</label>
+                        <input type="text" id="address" name="address" required placeholder="123 Main Street">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" name="city" required placeholder="Jaipur">
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <input type="text" id="state" name="state" required placeholder="Rajasthan">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pincode">PIN Code *</label>
+                            <input type="text" id="pincode" name="pincode" required placeholder="302001">
+                        </div>
+                        <div class="form-group">
+                            <label for="landmark">Landmark</label>
+                            <input type="text" id="landmark" name="landmark" placeholder="Near City Mall">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Services -->
+                <div class="form-step" data-step="3">
+                    <h2 class="step-title">Services Offered</h2>
+                    <p class="step-description">Add the services your salon provides</p>
+
+                    <div id="servicesList" class="services-list">
+                        <!-- Services will be added here -->
+                    </div>
+
+                    <button type="button" class="add-service-btn" onclick="openServiceModal()">
+                        + Add Service
+                    </button>
+                </div>
+
+                <!-- Step 4: Images -->
+                <div class="form-step" data-step="4">
+                    <h2 class="step-title">Salon Images</h2>
+                    <p class="step-description">Upload photos of your salon</p>
+
+                    <div class="form-group">
+                        <label>Logo/Profile Picture</label>
+                        <div class="file-upload" onclick="document.getElementById('logo').click()">
+                            <input type="file" id="logo" accept="image/*">
+                            <div class="upload-icon">📷</div>
+                            <p>Click to upload salon logo</p>
+                            <p style="color: #888; font-size: 0.85rem;">Max size: 5MB</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gallery Images (Optional)</label>
+                        <div class="file-upload" onclick="document.getElementById('gallery').click()">
+                            <input type="file" id="gallery" accept="image/*" multiple>
+                            <div class="upload-icon">🖼️</div>
+                            <p>Click to upload gallery images</p>
+                            <p style="color: #888; font-size: 0.85rem;">You can select multiple images</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Review -->
+                <div class="form-step" data-step="5">
+                    <h2 class="step-title">Review & Submit</h2>
+                    <p class="step-description">Please review your information before submitting</p>
+
+                    <div id="reviewContent" style="background-color: #0a0a0a; padding: 2rem; border-radius: 5px;">
+                        <!-- Review content will be populated here -->
+                    </div>
+
+                    <div style="margin-top: 2rem; padding: 1rem; background-color: #0a3a0a; border: 1px solid #0f5; border-radius: 5px;">
+                        <h4 style="margin-bottom: 0.5rem;">What happens next?</h4>
+                        <p style="color: #ccc; font-size: 0.9rem;">
+                            After submission, our team will review your salon details. You'll receive a confirmation email within 24-48 hours.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="previousStep()" style="display: none;">
+                        Previous
+                    </button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+                        Next
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">
+                        Submit Registration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // API CONFIGURATION
+        // ============================================
+        const API_CONFIG = {
+            BASE_URL: 'http://localhost:5000/api',
+            ENDPOINTS: {
+                REGISTER_SALON: '/salon/add'
+            }
+        };
+
+        let currentStep = 1;
+        const totalSteps = 5;
+        const services = [];
+
+        function nextStep() {
+            if (!validateStep(currentStep)) {
+                return;
+            }
+
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateStep();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStep();
+            }
+        }
+
+        function updateStep() {
+            // Update form steps
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.add('active');
+
+            // Update progress stepper
+            document.querySelectorAll('.progress-stepper .step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    step.classList.add('completed');
+                } else if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+
+            // Update buttons
+            document.getElementById('prevBtn').style.display = currentStep > 1 ? 'block' : 'none';
+            document.getElementById('nextBtn').style.display = currentStep < totalSteps ? 'block' : 'none';
+            document.getElementById('submitBtn').style.display = currentStep === totalSteps ? 'block' : 'none';
+
+            // If on review step, populate review
+            if (currentStep === 5) {
+                populateReview();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateStep(step) {
+            const stepElement = document.querySelector(`.form-step[data-step="${step}"]`);
+            const inputs = stepElement.querySelectorAll('input[required], textarea[required], select[required]');
+            
+            for (let input of inputs) {
+                if (!input.value.trim()) {
+                    showError('Please fill in all required fields');
+                    input.focus();
+                    return false;
+                }
+            }
+
+            if (step === 3 && services.length === 0) {
+                showError('Please add at least one service');
+                return false;
+            }
+
+            hideError();
+            return true;
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideError() {
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function openServiceModal() {
+            const serviceName = prompt('Service Name:');
+            if (!serviceName) return;
+
+            const price = prompt('Price (₹):');
+            if (!price) return;
+
+            const duration = prompt('Duration (e.g., "30 mins", "1 hour"):');
+            if (!duration) return;
+
+            services.push({
+                id: Date.now(),
+                service_name: serviceName,
+                prices: parseInt(price),
+                duration: duration
+            });
+
+            renderServices();
+        }
+
+        function renderServices() {
+            const container = document.getElementById('servicesList');
+            container.innerHTML = services.map(service => `
+                <div class="service-item">
+                    <div>
+                        <strong>${service.service_name}</strong><br>
+                        <span style="color: #888; font-size: 0.9rem;">₹${service.prices} • ${service.duration}</span>
+                    </div>
+                    <button type="button" onclick="removeService(${service.id})" style="background: none; border: none; color: #f50; cursor: pointer; font-size: 1.2rem;">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function removeService(id) {
+            const index = services.findIndex(s => s.id === id);
+            if (index > -1) {
+                services.splice(index, 1);
+                renderServices();
+            }
+        }
+
+        function populateReview() {
+            const data = {
+                name: document.getElementById('salonName').value,
+                description: document.getElementById('description').value,
+                contact_number: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                pricing: document.getElementById('priceRange').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                pincode: document.getElementById('pincode').value
+            };
+
+            const reviewHTML = `
+                <h3 style="margin-bottom: 1rem;">Salon Information</h3>
+                <p><strong>Name:</strong> ${data.name}</p>
+                <p><strong>Description:</strong> ${data.description}</p>
+                <p><strong>Phone:</strong> ${data.contact_number}</p>
+                <p><strong>Email:</strong> ${data.email}</p>
+                <p><strong>Price Range:</strong> ${data.pricing}</p>
+                
+                <h3 style="margin: 1.5rem 0 1rem;">Location</h3>
+                <p>${data.address}, ${data.city}, ${data.state} - ${data.pincode}</p>
+                
+                <h3 style="margin: 1.5rem 0 1rem;">Services (${services.length})</h3>
+                ${services.map(s => `<p>• ${s.service_name} - ₹${s.prices} (${s.duration})</p>`).join('')}
+            `;
+
+            document.getElementById('reviewContent').innerHTML = reviewHTML;
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('salonName').value,
+                description: document.getElementById('description').value,
+                contact_number: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                pricing: document.getElementById('priceRange').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                pincode: document.getElementById('pincode').value,
+                landmark: document.getElementById('landmark').value,
+                services: services
+            };
+
+            try {
+                // Uncomment when API is ready:
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.REGISTER_SALON}`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('jwt')}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                if (!response.ok){
+                    alert('Internal server error, please try again later!');
+                    return;
+                }
+                const result = await response.json();
+
+                console.log('Registration data:', formData);
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                alert('Salon registered successfully! Redirecting to dashboard...');
+                window.location.href = '/admin/dashboard';
+            } catch (error) {
+                console.error('Error registering salon:', error);
+                showError('Registration failed. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

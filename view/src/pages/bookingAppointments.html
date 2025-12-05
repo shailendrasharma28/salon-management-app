@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Bookings - SalonHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #000;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            background-color: #0a0a0a;
+            border-right: 1px solid #333;
+            padding: 2rem 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: #1a1a1a;
+            color: #fff;
+            border-left: 3px solid #fff;
+        }
+
+        .menu-icon {
+            font-size: 1.3rem;
+        }
+
+        .main-content {
+            padding: 2rem 5%;
+            max-width: 1400px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 0.7rem;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background-color: transparent;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab:hover {
+            color: #fff;
+        }
+
+        .tab.active {
+            color: #fff;
+            border-bottom-color: #fff;
+        }
+
+        /* Bookings List */
+        .bookings-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .booking-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .booking-card:hover {
+            border-color: #fff;
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .booking-id {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: #3a3a0a;
+            color: #ff5;
+        }
+
+        .status-confirmed {
+            background-color: #0a3a0a;
+            color: #0f5;
+        }
+
+        .status-completed {
+            background-color: #0a0a3a;
+            color: #5af;
+        }
+
+        .status-cancelled {
+            background-color: #3a0a0a;
+            color: #f50;
+        }
+
+        .booking-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ccc;
+        }
+
+        .detail-icon {
+            font-size: 1.2rem;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid #333;
+            background-color: transparent;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            border-color: #fff;
+        }
+
+        .btn-confirm {
+            background-color: #0f5;
+            color: #000;
+            border-color: #0f5;
+        }
+
+        .btn-confirm:hover {
+            background-color: transparent;
+            color: #0f5;
+        }
+
+        .btn-cancel {
+            border-color: #f50;
+            color: #f50;
+        }
+
+        .btn-cancel:hover {
+            background-color: #f50;
+            color: #000;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #888;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Summary */
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .booking-details {
+                grid-template-columns: 1fr;
+            }
+            .filter-bar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">SalonHub</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard">
+                    <span class="menu-icon">📊</span>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="/admin/salon/bookings-appointments" class="active">
+                    <span class="menu-icon">📅</span>
+                    <span>Bookings</span>
+                </a></li>
+                <li><a href="/admin/salon/services/manage">
+                    <span class="menu-icon">✂️</span>
+                    <span>Services</span>
+                </a></li>
+                <li><a href="/admin/salon/staff/manage">
+                    <span class="menu-icon">👥</span>
+                    <span>Staff</span>
+                </a></li>
+                <li><a href="/admin/salon/working-hours/manage">
+                    <span class="menu-icon">🕐</span>
+                    <span>Working Hours</span>
+                </a></li>
+                <li><a href="/admin/salon/profile">
+                    <span class="menu-icon">🏢</span>
+                    <span>Salon Profile</span>
+                </a></li>
+                <li><a href="#" onclick="logout()">
+                    <span class="menu-icon">🚪</span>
+                    <span>Logout</span>
+                </a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Bookings & Appointments</h1>
+            </div>
+
+            <!-- Stats Summary -->
+            <div class="stats-summary">
+                <div class="stat-box">
+                    <div class="stat-value" id="todayCount">0</div>
+                    <div class="stat-label">Today</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="pendingCount">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="confirmedCount">0</div>
+                    <div class="stat-label">Confirmed</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="completedCount">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Date</label>
+                    <input type="date" id="filterDate" onchange="applyFilters()">
+                </div>
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select id="filterStatus" onchange="applyFilters()">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="upcoming">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Search</label>
+                    <input type="text" id="searchQuery" placeholder="Customer name..." oninput="applyFilters()">
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="filterByTab('all')">All Bookings</button>
+                <button class="tab" onclick="filterByTab('today')">Today</button>
+                <button class="tab" onclick="filterByTab('confirmed')">Upcoming</button>
+                <button class="tab" onclick="filterByTab('pending')">Pending</button>
+            </div>
+
+            <div class="bookings-container" id="bookingsContainer">
+                <!-- Loaded dynamically -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+
+        const API_CONFIG = {
+            BASE_URL: 'http://localhost:5000/api',
+            ENDPOINTS: {
+                BOOKINGS: '/booking/salon',
+                UPDATE_STATUS: '/salon/bookings/:id/status',
+                BOOKING_STATS: '/booking/stats'
+            }
+        };
+
+        let sampleBookings = [
+            
+        ];
+
+        let currentFilter = 'all';
+
+        async function fetchBookings(filters = {}) {
+            try {
+
+                const queryParams = new URLSearchParams(filters);
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BOOKINGS}?${queryParams}`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('jwt')}`
+                    }
+                });
+                const {data} = await response.json();
+                sampleBookings = data;
+                console.log(data);
+                
+                return data;
+            } catch (error) {
+                console.error('Error fetching bookings:', error);
+                return [];
+            }
+        }
+
+        async function updateBookingStatus(id, status) {
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}/booking/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('jwt')}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status })
+                });
+                const result = await response.json();
+                return result;
+
+                return new Promise((resolve) => {
+                    setTimeout(() => resolve({ success: true }), 500);
+                });
+            } catch (error) {
+                console.error('Error updating status:', error);
+                return { success: false };
+            }
+        }
+
+        function renderBookings(bookingsList) {
+            const container = document.getElementById('bookingsContainer');
+
+            if (bookingsList.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📅</div>
+                        <h3>No bookings found</h3>
+                        <p>Bookings will appear here when customers make appointments</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookingsList.map(booking => {
+                const date = new Date(booking.date);
+                const formattedDate = date.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+
+                return `
+                    <div class="booking-card">
+                        <div class="booking-header">
+                            <div>
+                                <h3>${booking.customer_name}</h3>
+                                <div class="booking-id">Booking ID: BKL0222${booking.id}</div>
+                            </div>
+                            <span class="status-badge status-${booking.status}">${booking.status.toUpperCase()}</span>
+                        </div>
+
+                        <div class="booking-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">💇</span>
+                                <span>${booking.service_name}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📅</span>
+                                <span>${booking.appointment_date} at ${booking.appointment_time}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📞</span>
+                                <span>${booking.mobile}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">💰</span>
+                                <span>₹${booking.price}</span>
+                            </div>
+                        </div>
+
+                        <div class="booking-actions">
+                            ${booking.status === 'pending' ? `
+                                <button class="btn btn-confirm" onclick="confirmBooking(${booking.id})">Confirm</button>
+                                <button class="btn btn-cancel" onclick="cancelBooking(${booking.id})">Decline</button>
+                            ` : booking.status === 'confirmed' ? `
+                                <button class="btn" onclick="completeBooking(${booking.id})">Mark Complete</button>
+                                <button class="btn btn-cancel" onclick="cancelBooking(${booking.id})">Cancel</button>
+                            ` : ''}
+                            <button class="btn" onclick="viewDetails(${booking.id})">View Details</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateStats(bookings) {
+            const today = new Date().toISOString().split('T')[0];
+
+            const todayBookings = bookings.filter(b => b.appointment_date === today);
+            const pending = bookings.filter(b => b.status === 'pending');
+            const confirmed = bookings.filter(b => b.status === 'upcoming');
+            const completed = bookings.filter(b => b.status === 'completed');
+            document.getElementById('todayCount').textContent = todayBookings.length;
+            document.getElementById('pendingCount').textContent = pending.length;
+            document.getElementById('confirmedCount').textContent = confirmed.length;
+            document.getElementById('completedCount').textContent = completed.length;
+        }
+
+
+        function filterByTab(filter) {
+            currentFilter = filter;
+            
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            applyFilters();
+        }
+
+        function applyFilters() {
+            let filtered = [...sampleBookings];
+
+            // Filter by tab
+            if (currentFilter === 'today') {
+                const today = new Date().toISOString().split('T')[0];
+                filtered = filtered.filter(b => b.appointment_date === today);
+            } else if (currentFilter === 'upcoming') {
+                const today = new Date().toISOString().split('T')[0];
+                filtered = filtered.filter(b => b.date >= today && b.status !== 'completed' && b.status !== 'cancelled');
+            } else if (currentFilter === 'pending') {
+                filtered = filtered.filter(b => b.status === 'pending');
+            }
+
+            // Filter by date
+            const dateFilter = document.getElementById('filterDate').value;
+            if (dateFilter) {
+                filtered = filtered.filter(b => b.date === dateFilter);
+            }
+
+            // Filter by status
+            const statusFilter = document.getElementById('filterStatus').value;
+            if (statusFilter) {
+                filtered = filtered.filter(b => b.status === statusFilter);
+            }
+
+            // Search by customer name
+            const searchQuery = document.getElementById('searchQuery').value.toLowerCase();
+            if (searchQuery) {
+                filtered = filtered.filter(b => b.customer_name.toLowerCase().includes(searchQuery));
+            }
+
+            bookings = filtered;
+            renderBookings(filtered);
+        }
+
+        async function confirmBooking(id) {
+            const result = await updateBookingStatus(id, 'upcoming');
+            if (result.success) {
+                const booking = sampleBookings.find(b => b.id === id);
+                booking.status = 'upcoming';
+                alert('Booking confirmed successfully!');
+                applyFilters();
+                updateStats();
+            }
+        }
+
+        async function completeBooking(id) {
+            if (confirm('Mark this booking as completed?')) {
+                const result = await updateBookingStatus(id, 'completed');
+                if (result.success) {
+                    const booking = sampleBookings.find(b => b.id === id);
+                    booking.status = 'completed';
+                    alert('Booking marked as completed!');
+                    applyFilters();
+                    updateStats();
+                }
+            }
+        }
+
+        async function cancelBooking(id) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                const result = await updateBookingStatus(id, 'cancelled');
+                if (result.success) {
+                    const booking = sampleBookings.find(b => b.id === id);
+                    booking.status = 'cancelled';
+                    alert('Booking cancelled');
+                    applyFilters();
+                    updateStats();
+                }
+            }
+        }
+
+        function viewDetails(id) {
+            alert(`View details for booking ${id}\nThis would open a detailed view modal.`);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('jwt');
+                localStorage.removeItem('userData');
+                window.location.href = 'login.html';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', async() => {
+            if (!localStorage.getItem('jwt')) {
+                window.location.href = '/';
+                return;
+            }
+            const data =  await fetchBookings();
+            console.log(data);
+            
+            renderBookings(data);
+            updateStats(data);
+        });
+    </script>
+</body>
+</html>

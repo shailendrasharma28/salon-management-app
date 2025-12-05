@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Details - SalonHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #000;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #888;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-outline:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .btn-primary {
+            background-color: #fff;
+            color: #000;
+            border: 2px solid #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .back-link {
+            color: #888;
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .back-link:hover {
+            color: #fff;
+        }
+
+        /* Salon Header */
+        .salon-header {
+            background-color: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid #333;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .salon-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .salon-meta {
+            display: flex;
+            gap: 2rem;
+            color: #888;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rating-large {
+            background-color: #000;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-size: 1.5rem;
+        }
+
+        .salon-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            background-color: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid #333;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background-color: #0a0a0a;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 1px solid #333;
+        }
+
+        /* Two Column Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+        }
+
+        /* Left Column */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-section {
+            background-color: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .info-section h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .info-section p {
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .service-item {
+            background-color: #0a0a0a;
+            padding: 1.5rem;
+            border-radius: 5px;
+            border: 1px solid #333;
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .service-price {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .service-duration {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Working Hours */
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .day {
+            color: #ccc;
+        }
+
+        .time {
+            color: #fff;
+        }
+
+        /* Reviews */
+        .review-item {
+            padding: 1.5rem;
+            background-color: #0a0a0a;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border: 1px solid #333;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+        }
+
+        .review-rating {
+            color: #ffd700;
+        }
+
+        .review-text {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .review-date {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Right Column - Booking Card */
+        .booking-card {
+            background-color: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #333;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .booking-card h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .time-slot {
+            padding: 0.8rem;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .time-slot:hover {
+            border-color: #fff;
+        }
+
+        .time-slot.selected {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .time-slot.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .salon-title h1 {
+                font-size: 2rem;
+            }
+
+            .header-top {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">SalonHub</a>
+            <ul class="nav-links">
+                <li><a href="http://localhost:5000/home">Home</a></li>
+                <li><a href="http://localhost:5000/search/best-match">Find Salons</a></li>
+                <li><a href="http://localhost:5000/about">About</a></li>
+                <li><a href="http://localhost:5000/contact-us">Contact</a></li>
+            </ul>
+            <div>
+                <a id="nav-login-btn" href="/login" class="btn btn-outline">Login</a>
+                <a id="nav-profile-btn" href="/dashboard" class="btn btn-outline" style="display:none;">Dashboard</a>
+                <a id="nav-signup-btn" href="#" class="btn btn-primary" onclick="registerSalon()">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <a href="/search/best-match" class="back-link">← Back to Search</a>
+
+        <!-- Salon Header -->
+        <div class="salon-header">
+            <div class="header-top">
+                <div class="salon-title">
+                    <h1 id="salonName">Loading...</h1>
+                    <div class="salon-meta">
+                        <div class="meta-item">📍 <span id="salonLocation">-</span></div>
+                        <div class="meta-item">📞 <span id="salonPhone">-</span></div>
+                        <div class="meta-item">💰 <span id="salonPrice">-</span></div>
+                    </div>
+                </div>
+                <div class="rating-large">
+                    ⭐ <span id="salonRating">-</span>
+                </div>
+            </div>
+            <div class="salon-actions">
+                <button class="btn btn-primary" onclick="scrollToBooking()">Book Appointment</button>
+                <button class="btn btn-outline" onclick="saveFavorite()">❤️ Save</button>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- About -->
+                <div class="info-section">
+                    <h2>About</h2>
+                    <p id="salonDescription">Loading...</p>
+                </div>
+
+                <!-- Services -->
+                <div class="info-section">
+                    <h2>Services & Pricing</h2>
+                    <div class="services-grid" id="servicesGrid">
+                        <!-- Services loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Working Hours -->
+                <div class="info-section">
+                    <h2>Working Hours</h2>
+                    <ul class="hours-list" id="workingHours">
+                        <!-- Hours loaded dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Reviews -->
+                <div class="info-section">
+                    <h2>Customer Reviews (<span id="reviewCount">0</span>)</h2>
+                    <div id="reviewsList">
+                        <!-- Reviews loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Booking -->
+            <div class="booking-card" id="bookingCard">
+                <h3>Book an Appointment</h3>
+                
+                <div class="form-group">
+                    <label>Select Service</label>
+                    <select id="serviceSelect" onchange="updatePrice()">
+                        <option value="">Choose a service...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Date</label>
+                    <input type="date" id="dateSelect" onchange="loadTimeSlots()">
+                </div>
+
+                <div class="form-group">
+                    <label>Available Time Slots</label>
+                    <div class="time-slots" id="timeSlots">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #333;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span>Total:</span>
+                        <span style="font-size: 1.3rem; font-weight: 600;" id="totalPrice">₹0</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="confirmBooking()">Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_CONFIG = {
+            BASE_URL: 'http://localhost:5000/api',
+            ENDPOINTS: {
+                SALON_DETAIL: '/salon',
+                SERVICES: '/services/salon/',
+                REVIEWS: '/salon/:id/reviews',
+                ADD_FAVORITE: '/salon/action/favorites',
+                TIME_SLOTS: '/salon/:id/availability',
+                BOOK_APPOINTMENT: '/booking'
+            }
+        };
+        let salonId = null;
+        let currentSalon = null;
+        let selectedService = null;
+        let selectedDate = null;
+        let selectedTime = null;
+
+        async function fetchSalonDetails(salonId) {
+            try {
+                // Uncomment when API is ready:
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.SALON_DETAIL}/${salonId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('jwt')}`
+                    }
+                });
+                const data = await response.json();
+                console.log(data.data);
+                currentSalon = data.data
+                return data.data;
+                
+                return new Promise((resolve) => {
+                    setTimeout(() => resolve(sampleSalonData), 500);
+                });
+            } catch (error) {
+                console.error('Error fetching salon details:', error);
+                return null;
+            }
+        }
+
+        async function bookAppointment(bookingData) {
+            try {
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BOOK_APPOINTMENT}`, {
+                    method: 'POST',
+                    headers: { 
+                        'Authorization': `Bearer ${localStorage.getItem('jwt')}`,
+                        'Content-Type': 'application/json' 
+                    },
+                    body: JSON.stringify(bookingData)
+                });
+                const data = await response.json();
+                return data;
+
+            } catch (error) {
+                console.error('Error booking appointment:', error);
+                return { success: false };
+            }
+        }
+
+        function renderSalonDetails(salon) {
+            currentSalon = salon;
+
+            document.getElementById('salonName').textContent = salon.name;
+            document.getElementById('salonLocation').textContent = salon.address;
+            document.getElementById('salonPhone').textContent = salon.contact_number;
+            document.getElementById('salonPrice').textContent = salon.pricing;
+            document.getElementById('salonRating').textContent = salon.rating;
+            document.getElementById('salonDescription').textContent = salon.description;
+            document.getElementById('reviewCount').textContent = salon.reviews;
+
+            // Services
+            document.getElementById('servicesGrid').innerHTML = salon.services
+                .map(service => `
+                    <div class="service-item">
+                        <div class="service-header">
+                            <div class="service-name">${service.service_name}</div>
+                            <div class="service-price">₹${service.prices}</div>
+                        </div>
+                        <div class="service-duration">⏱️ ${service.duration}</div>
+                    </div>
+                `).join('');
+
+            // // Service select dropdown
+            document.getElementById('serviceSelect').innerHTML = 
+                '<option value="">Choose a service...</option>' +
+                salon.services.map(service => 
+                    `<option value="${service.id}" data-price="${service.prices}">${service.service_name} - ₹${service.prices}</option>`
+                ).join('');
+
+            // // Working Hours
+            document.getElementById('workingHours').innerHTML = salon.workingHours
+                .map(hour => `
+                    <li>
+                        <span class="day">${hour.day}</span>
+                        <span class="time">${hour.opening_time}</span>
+                        <span class="time">${hour.closing_time}</span>
+                    </li>
+                `).join('');
+
+            // // Reviews
+            // document.getElementById('reviewsList').innerHTML = salon.reviews
+            //     .map(review => `
+            //         <div class="review-item">
+            //             <div class="review-header">
+            //                 <div class="reviewer-name">${review.name}</div>
+            //                 <div class="review-rating">${'⭐'.repeat(review.rating)}</div>
+            //             </div>
+            //             <div class="review-text">${review.text}</div>
+            //             <div class="review-date">${new Date(review.date).toLocaleDateString()}</div>
+            //         </div>
+            //     `).join('');
+
+            // // Set minimum date for booking
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateSelect').setAttribute('min', today);
+        }
+
+        let availableTimeSlots = [];
+
+        function generateTimeSlots(startHour, endHour) {
+            const slots = [];
+            for (let h = startHour; h < endHour; h++) {
+                let from = h;
+                let to = h + 1;
+                slots.push(`${from}:00`);
+            }
+            return slots;
+        }
+
+
+        function loadTimeSlots() {
+            selectedDate = document.getElementById('dateSelect').value;
+            if (!selectedDate) return;
+
+            availableTimeSlots = generateTimeSlots(10, 20);
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            timeSlotsContainer.innerHTML = availableTimeSlots.map(time => 
+                `<div class="time-slot" onclick="selectTimeSlot(this, '${time}')">${time}</div>`
+            ).join('');
+        }
+
+        function selectTimeSlot(element, time) {
+            document.querySelectorAll('.time-slot').forEach(slot => 
+                slot.classList.remove('selected')
+            );
+            element.classList.add('selected');
+            selectedTime = time;
+        }
+
+        function updatePrice() {
+            const select = document.getElementById('serviceSelect');
+            const selectedOption = select.options[select.selectedIndex];
+            const price = selectedOption.getAttribute('data-price');
+            
+            if (price) {
+                document.getElementById('totalPrice').textContent = `₹${price}`;
+                selectedService = select.value;
+            } else {
+                document.getElementById('totalPrice').textContent = '₹0';
+                selectedService = null;
+            }
+        }
+
+        function scrollToBooking() {
+            document.getElementById('bookingCard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function saveFavorite() {
+            // Check if user is logged in
+            const isLoggedIn = localStorage.getItem('jwt');
+            if(!isLoggedIn){
+                alert('Please login to save favorites');
+                window.location.href = '/login';
+            }
+            const data = {salon_id: JSON.parse(salonId)}
+            console.log(data);
+            
+            const markFavorite = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.ADD_FAVORITE}`, {
+                method: 'POST',
+                headers: {
+                    "Authorization": `Bearer ${localStorage.getItem('jwt')}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+            const response = await markFavorite.json();
+            
+            if(!response.success){
+                alert("Error add to favorites!");
+                return
+            }
+            alert("Marked as favorite.")
+        }
+
+        async function confirmBooking() {
+            // Validate
+            if (!selectedService) {
+                alert('Please select a service');
+                return;
+            }
+            if (!selectedDate) {
+                alert('Please select a date');
+                return;
+            }
+
+            // Check if user is logged in
+            const isLoggedIn = localStorage.getItem('jwt'); // Check actual auth status
+            if (!isLoggedIn) {
+                alert('Please login to book an appointment');
+                window.location.href = `login.html?redirect=salon-detail.html?id=${currentSalon.id}`;
+                return;
+            }
+            const user = localStorage.getItem('userData');
+            
+            const bookingData = {
+                salon_id: currentSalon.id,
+                service_id: selectedService,
+                appointment_date: selectedDate,
+                appointment_time: selectedTime,
+            };
+            
+            const result = await bookAppointment(bookingData);
+            
+            if (result.success) {
+                alert('Booking confirmed! Redirecting to your appointments...');
+                window.location.href = `/booking/confirmation?id=${result.data.id}`;
+            } else {
+                alert('Booking failed. Please try again.');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            salonId = urlParams.get('id');
+            if(localStorage.getItem("jwt")){
+                document.getElementById('nav-login-btn').style.display = 'none';
+                document.getElementById('nav-profile-btn').style.display = 'block';
+                document.getElementById('nav-signup-btn').style.display = 'none';
+            }
+            if (!salonId) {
+                alert('Salon not found');
+                window.location.href = '/search/best-match';
+                return;
+            }
+
+            const salon = await fetchSalonDetails(salonId);
+            if (salon) {
+                renderSalonDetails(salon);
+            } else {
+                alert('Failed to load salon details');
+            }
+        });
+        
+    </script>
+</body>
+</html>

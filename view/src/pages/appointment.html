@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments - SalonHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #000;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            background-color: #0a0a0a;
+            border-right: 1px solid #333;
+            padding: 2rem 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: #1a1a1a;
+            color: #fff;
+            border-left: 3px solid #fff;
+        }
+
+        .menu-icon {
+            font-size: 1.3rem;
+        }
+
+        .main-content {
+            padding: 2rem 5%;
+            max-width: 1400px;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #888;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background-color: transparent;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab:hover {
+            color: #fff;
+        }
+
+        .tab.active {
+            color: #fff;
+            border-bottom-color: #fff;
+        }
+
+        /* Appointments Grid */
+        .appointments-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .appointment-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .appointment-card:hover {
+            border-color: #fff;
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .appointment-title h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .appointment-id {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-upcoming {
+            background-color: #0a3a0a;
+            color: #0f5;
+        }
+
+        .status-completed {
+            background-color: #3a3a0a;
+            color: #ff5;
+        }
+
+        .status-cancelled {
+            background-color: #3a0a0a;
+            color: #f50;
+        }
+
+        .appointment-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-group {
+            background-color: #0a0a0a;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        .detail-label {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .appointment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+        }
+
+        .appointment-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .appointment-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: 1px solid #333;
+            background-color: transparent;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .btn-primary {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        .btn-danger {
+            border-color: #f50;
+            color: #f50;
+        }
+
+        .btn-danger:hover {
+            background-color: #f50;
+            color: #000;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #888;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .appointment-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .appointment-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .appointment-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">SalonHub</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="http://localhost:5000/dashboard">
+                    <span class="menu-icon">📊</span>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="http://localhost:5000/appointment" class="active">
+                    <span class="menu-icon">📅</span>
+                    <span>My Appointments</span>
+                </a></li>
+                <li><a href="http://localhost:5000/favorite">
+                    <span class="menu-icon">❤️</span>
+                    <span>Favorites</span>
+                </a></li>
+                <li><a href="http://localhost:5000/appointment/history">
+                    <span class="menu-icon">📜</span>
+                    <span>History</span>
+                </a></li>
+                <li><a href="http://localhost:5000/profile">
+                    <span class="menu-icon">👤</span>
+                    <span>My Profile</span>
+                </a></li>
+                <li><a href="#" onclick="logout()">
+                    <span class="menu-icon">🚪</span>
+                    <span>Logout</span>
+                </a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>My Appointments</h1>
+                <p>Manage and track all your salon appointments</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="filterAppointments('upcoming')">Upcoming</button>
+                <button class="tab" onclick="filterAppointments('completed')">Completed</button>
+                <button class="tab" onclick="filterAppointments('cancelled')">Cancelled</button>
+                <button class="tab" onclick="filterAppointments('all')">All</button>
+            </div>
+
+            <!-- Appointments Container -->
+            <div class="appointments-container" id="appointmentsContainer">
+                <!-- Loaded dynamically -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div class="modal" id="cancelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cancel Appointment</h2>
+                <button class="close-btn" onclick="closeModal('cancelModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to cancel this appointment?</p>
+                <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">
+                    Please note: Cancellations must be made at least 4 hours before the appointment time.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('cancelModal')">No, Keep It</button>
+                <button class="btn btn-danger" onclick="confirmCancellation()">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reschedule Modal -->
+    <div class="modal" id="rescheduleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reschedule Appointment</h2>
+                <button class="close-btn" onclick="closeModal('rescheduleModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Redirecting to booking page to reschedule your appointment...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_CONFIG = {
+            BASE_URL: 'http://localhost:5000/api',
+            ENDPOINTS: {
+                APPOINTMENTS: '/booking',
+                CANCEL_APPOINTMENT: '/booking/:id/cancel',
+                RESCHEDULE: '/customer/appointments/:id/reschedule'
+            }
+        };
+
+        let currentFilter = 'pending';
+        let selectedAppointmentId = null;
+
+
+        async function fetchAppointments(filter = 'all') {
+            try {
+                // Uncomment when API is ready:
+                const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.APPOINTMENTS}?status=${filter}`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('jwt')}`
+                    }
+                });
+                const data = await response.json();
+                console.log(data.data);
+                
+                return data.data;
+
+            } catch (error) {
+                console.error('Error fetching appointments:', error);
+                return [];
+            }
+        }
+
+        async function cancelAppointment(id) {
+            try {
+                // Uncomment when API is ready:
+                const response = await fetch(`${API_CONFIG.BASE_URL}/booking/${id}/cancel`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('jwt')}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const result = await response.json();
+                return result;
+
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        resolve({ success: true });
+                    }, 500);
+                });
+            } catch (error) {
+                console.error('Error cancelling appointment:', error);
+                return { success: false };
+            }
+        }
+
+        function renderAppointments(appointments) {
+            const container = document.getElementById('appointmentsContainer');
+
+            if (appointments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📅</div>
+                        <h3>No ${currentFilter === 'all' ? '' : currentFilter} appointments</h3>
+                        <p>Book your next salon visit now!</p>
+                        <br>
+                        <a href="/search/best-match" class="btn btn-primary">Find Salons</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = appointments.map(apt => {
+                const date = new Date(apt.date);
+                const formattedDate = date.toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+
+                return `
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <div class="appointment-title">
+                                <h3>${apt.salon_name}</h3>
+                                <div class="appointment-id">Booking ID: BKN1022${apt.id}</div>
+                            </div>
+                            <span class="status-badge status-${apt.status}">${apt.status.toUpperCase()}</span>
+                        </div>
+
+                        <div class="appointment-details">
+                            <div class="detail-group">
+                                <div class="detail-label">Service</div>
+                                <div class="detail-value">💇 ${apt.service_name}</div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-label">Date & Time</div>
+                                <div class="detail-value">📅 ${apt.appointment_date}<br>⏰ ${apt.appointment_time}</div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-label">Location</div>
+                                <div class="detail-value">📍 ${apt.address}</div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-label">Contact</div>
+                                <div class="detail-value">📞 ${apt.phone}</div>
+                            </div>
+                        </div>
+
+                        <div class="appointment-footer">
+                            <div class="appointment-price">₹${apt.price}</div>
+                            <div class="appointment-actions">
+                                ${apt.status === 'pending' ? `
+                                    <button class="btn" onclick="rescheduleAppointment(${apt.id}, ${apt.salon_id})">Reschedule</button>
+                                    <button class="btn btn-danger" onclick="openCancelModal(${apt.id})">Cancel</button>
+                                ` : apt.status === 'completed' ? `
+                                    <button class="btn" onclick="bookAgain(${apt.id}, ${apt.salon_id})">Book Again</button>
+                                    <button class="btn" onclick="rateService(${apt.id})">Rate Service</button>
+                                ` : ''}
+                                <a href="/salon/details?id=${apt.salon_id}" class="btn btn-primary">View Salon</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterAppointments(filter) {
+            currentFilter = filter;
+            
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            loadAppointments(filter);
+        }
+
+        function openCancelModal(id) {
+            selectedAppointmentId = id;
+            document.getElementById('cancelModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        async function confirmCancellation() {
+            const result = await cancelAppointment(selectedAppointmentId);
+            
+            if (result.success) {
+                alert('Appointment cancelled successfully');
+                closeModal('cancelModal');
+                loadAppointments(currentFilter);
+            } else {
+                alert('Failed to cancel appointment. Please try again.');
+            }
+        }
+
+        function rescheduleAppointment(id, salonId) {
+            // Redirect to booking page with appointment ID
+            window.location.href = `/booking/appointment?salon=${salonId}&reschedule=${id}`;
+        }
+
+        function bookAgain(id, salonId) {
+            // Get appointment details and redirect to booking
+            window.location.href = `/booking/appointment?salon=${salonId}&repeat=${id}`;
+        }
+
+        function rateService(id) {
+            // Redirect to rating page
+            alert('Rating feature - to be implemented');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('jwt');
+                localStorage.removeItem('userData');
+                window.location.href = '/login';
+            }
+        }
+
+        async function loadAppointments(filter = 'pending') {
+            const appointments = await fetchAppointments(filter);
+            renderAppointments(appointments);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Check authentication
+            const token = localStorage.getItem('jwt');
+            if (!token) {
+                window.location.href = '/';
+                return;
+            }
+
+            loadAppointments('pending');
+        });
+    </script>
+</body>
+</html>

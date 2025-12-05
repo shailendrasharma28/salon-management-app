@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="./src/libs/axios.min.js"></script>
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <title>Salon | naaii</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">naaii</div>
+            <div class="nav-btns">
+                <div class="nav-btn-01 login" id="go-to-login">Log in</div>
+                <div class="nav-btn-03" id="login-menu">
+                    <span class="nav-btn-03-01 menu-btn">Menu</span>
+                    <span class="nav-btn-03-02 menu-icon">
+                        <i class="fa-solid fa-bars"></i>
+                    </span>
+                </div>
+                <div class="nav-btn-04 hidden" id="profile-menu">
+                    <span class="nav-btn-04-01 profile-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <span class="nav-btn-04-02 profile-expand">
+                        <i class="fa-solid fa-caret-down" id="profile-dropdown-icon"></i>
+                    </span>
+
+                    <div class="profile-dropdown hidden" id="profile-dropdown">
+                        <div class="profile-header">Shailendra Sharma</div>
+                        <ul>
+                            <li id="go-to-profile"><i class="fa-regular fa-user"></i> Profile</li>
+                            <li id="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <!-- <div class="sidebar">
+            <div title="business_profile"><i class="fa-solid fa-address-card"></i><span class="hidden">Business Profile</span></div>
+            <div title="services"><i class="fa-brands fa-servicestack"></i><span class="hidden">services</span></div>
+            <div title="staff"><i class="fa-solid fa-people-group"></i><span class="hidden">staff</span></div>
+            <div title="appointments"><i class="fa-solid fa-calendar-check"></i><span class="hidden">appointments</span></div>
+        </div> -->
+
+    <div class="header">
+        <h1>Business Management Dashboard</h1>
+        <p>Manage your business in one place</p>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('profile')">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                Profile
+            </button>
+            <button class="tab" onclick="switchTab('services')">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                Services
+            </button>
+            <button class="tab" onclick="switchTab('staff')">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                Staff
+            </button>
+            <button class="tab" onclick="switchTab('appointments')">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                Appointments
+            </button>
+        </div>
+
+        <div id="profile-content" class="content">
+            <div class="content-header">
+                <h2>Business Profile</h2>
+                <button class="btn btn-primary" onclick="openModal('profile')">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                    Edit Profile
+                </button>
+            </div>
+            <div class="profile-info" id="profile-info"></div>
+        </div>
+
+        <div id="services-content" class="content hidden">
+            <div class="content-header">
+                <h2>Services</h2>
+                <button class="btn btn-primary" onclick="openModal('service')">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Add Service
+                </button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service Name</th>
+                        <th>Duration</th>
+                        <th>Price</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="services-table"></tbody>
+            </table>
+        </div>
+
+        <div id="staff-content" class="content hidden">
+            <div class="content-header">
+                <h2>Staff Members</h2>
+                <button class="btn btn-primary" onclick="openModal('staff')">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Add Staff
+                </button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Specialization</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="staff-table"></tbody>
+            </table>
+        </div>
+
+        <div id="appointments-content" class="content hidden">
+            <div class="content-header">
+                <h2>Appointments</h2>
+                <button class="btn btn-primary" onclick="openModal('appointment')">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Add Appointment
+                </button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Service</th>
+                        <th>Staff</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="appointments-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    </main>
+    <footer>
+        <div class="footer-details">
+            <div class="footer-logo"><h1 class="logo">naaii</h1></div>
+            <div class="footer-tags">
+                <div class="footer-icons">
+                    <i class="fa-brands fa-github"></i>
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-linkedin"></i>
+                    <i class="fa-brands fa-square-x-twitter"></i>
+                </div>
+                <div class="main-tags">
+                    <a href="">About</a>
+                    <a href="">Blog</a>
+                    <a href="">Career</a>
+                    <a href="">Contact us</a>
+                    <a href="">Our team</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright &copy; 2025 Global Tech Fields. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+<script src="/public/script.js"></script>
+<script src="/scripts/admin.js"></script>
+
+</html>

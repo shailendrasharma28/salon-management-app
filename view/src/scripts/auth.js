@@ -1,4 +1,4 @@
-const baseUrl = 'http://localhost:5000'
+const baseUrl = 'http://13.233.193.246:5000'
 const loginForm = document.querySelector('#login-form');
 const signupForm = document.querySelector('#signup-form');
 const redirectToSignup = document.querySelector('#redirect-to-signup');

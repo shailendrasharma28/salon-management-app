@@ -1,5 +1,5 @@
 
-const baseUrl1 = `http://localhost:5000`
+const baseUrl1 = `http://13.233.193.246:5000`
 let data = {
   profile: {
   },

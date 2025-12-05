@@ -1,6 +1,6 @@
 // const { showToast } = require("../src/scripts/toast");
 
-const baseUrl = `http://localhost:5000`
+const baseUrl = `http://13.233.193.246:5000`
 const header = document.querySelector('nav');
 const logo = document.querySelector('#main-logo');
 const goToLogin = document.getElementById('go-to-login');

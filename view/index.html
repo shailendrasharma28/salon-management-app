@@ -318,7 +318,7 @@
             <div class="nav-buttons">
                 <a id="nav-login-btn" href="login.html" class="btn btn-outline">Login</a>
                 <a id="nav-profile-btn" href="/dashboard" class="btn btn-outline" style="display:none;">Dashboard</a>
-                <a id="nav-signup-btn" href="#" class="btn btn-primary" onclick="registerSalon()">Sign Up</a>
+                <a id="nav-signup-btn" href="#" class="btn btn-primary" onclick="goToSignup()">Sign Up</a>
             </div>
         </div>
     </nav>
@@ -413,6 +413,10 @@
 
         function goToLogin() {
             window.location.href = "/login"
+        };
+
+        function goToSignup() {
+            window.location.href = "/signup"
         };
 
         async function registerSalon() {
